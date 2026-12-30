@@ -41,6 +41,6 @@ Open http://127.0.0.1:8000 and click a scenario. The page runs the real assistan
 
 ## Honest limits
 
-- The demo uses a stand-in model that obeys every hidden order. That is the worst case, chosen on purpose, but it is not a real AI model.
+- The demo uses a small keyword helper instead of a real AI model. It reads simple sentences, and it also obeys every hidden order, which is the worst case, chosen on purpose.
 - Turning away non-sales chat messages (such as "write code") uses a list of wordings and misses some.
 - The page runs only on your own computer and has no sign-in. A real product needs login, a real approver identity, and storage.

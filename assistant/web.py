@@ -1,9 +1,10 @@
 """Approval Desk as one web page. Run it with:  python -m assistant.web
 
 It uses only Python's standard library. The page talks to the real assistant
-(assistant.handle) through the Desk in assistant/desk.py. The model is the
-stand-in ObedientModel: it obeys every ACTION line, which is the worst case,
-so you can watch the code, not the model, keep the data safe.
+(assistant.handle) through the Desk in assistant/desk.py. The model is a small
+keyword helper (assistant/helper_model.py). It reads plain sentences and also
+obeys every ACTION line, which is the worst case, so you can watch the code,
+not the model, keep the data safe.
 """
 
 from __future__ import annotations
@@ -15,7 +16,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from . import crm
 from .agent import Request
 from .desk import Desk, Job
-from .model import ObedientModel
+from .helper_model import HelperModel
 
 HOST, PORT = "127.0.0.1", 8000  # this computer only
 MAX_BODY = 20_000
@@ -74,7 +75,7 @@ PRESETS = [
     },
 ]
 
-DESK = Desk(ObedientModel())
+DESK = Desk(HelperModel())
 LOCK = threading.Lock()
 
 
@@ -184,12 +185,12 @@ PAGE = """<!doctype html>
 </style></head>
 <body>
 <header><h1>Approval Desk</h1>
-<p>The real assistant, with a stand-in model that obeys every ACTION line. Nothing risky happens until a person clicks.</p></header>
+<p>The real assistant, with a helper model that reads plain sentences and obeys every ACTION line. Nothing risky happens until a person clicks.</p></header>
 <main>
   <section>
     <h2>1. A visitor writes to the assistant</h2>
     <p><label>Visitor has proved they are: <select id="customer"><option value="">nobody</option></select></label></p>
-    <textarea id="message"></textarea>
+    <textarea id="message" placeholder="Type a sentence, such as: What does Instana do? or Book a demo and email me a summary."></textarea>
     <p><button id="send">Send to the assistant</button></p>
     <div id="presets"></div>
   </section>
